@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توازن | مدرب الإنتاجية ومخطط الحياة اليومي</title>
+    <!-- استيراد Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استيراد خط Tajawal و Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- استيراد أيقونات Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        heading: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#134e4a',
+                        },
+                        slate: {
+                            850: '#172033',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* تحسين شكل شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* أنماط خاصة بالطباعة */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+            .print-full {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .timeline-card {
+                break-inside: avoid;
+                border: 1px solid #e2e8f0 !important;
+            }
+        }
+        /* تأثيرات حركية لطيفة */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-teal-50/30 to-indigo-50/30">
+
+    <!-- شريط الإشعارات العلوي (بديل alert) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+    <!-- الترويسة (Header) -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-teal-500/20">
+                    <i class="ph-fill ph-sparkle text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold text-slate-800 tracking-tight">تَـوَازُن</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">مدرب الإنتاجية ومخطط الحياة اليومي الذكي</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="resetToDefaults()" title="إعادة ضبط القيم الافتراضية" class="px-3 py-2 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition flex items-center gap-1.5">
+                    <i class="ph ph-arrow-counter-clockwise text-lg"></i>
+                    <span class="hidden sm:inline">إعادة ضبط</span>
+                </button>
+                <button onclick="window.print()" title="طباعة أو حفظ كـ PDF" class="px-3.5 py-2 text-xs sm:text-sm font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-xl transition flex items-center gap-1.5">
+                    <i class="ph ph-printer text-lg"></i>
+                    <span>طباعة الجدول</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        
+        <!-- بطاقة الترحيب السريعة -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/70 mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 no-print">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200/60 mb-2">
+                    <i class="ph-fill ph-compass"></i> خطتك مصممة على مقاس طاقتك
+                </span>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800">صمّم يومك المثالي بذكاء ومرونة</h2>
+                <p class="text-sm text-slate-600 mt-1">أدخل مواعيد نومك، ساعات مذاكرتك، والتزاماتك، وسأقوم ببناء جدول زمني متوازن يحمي تركيزك وصحتك.</p>
+            </div>
+            <!-- شريط الإنجاز العام -->
+            <div class="w-full md:w-72 bg-slate-50 p-4 rounded-xl border border-slate-200/80 shrink-0">
+                <div class="flex items-center justify-between text-sm font-bold mb-1.5">
+                    <span class="text-slate-700">إنجاز اليوم</span>
+                    <span id="progress-text" class="text-teal-600">0%</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-l from-teal-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <p id="progress-subtitle" class="text-xs text-slate-500 mt-1.5">ابدأ بتحديد المهام المنجزة في الجدول</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- العمود الأيمن: نموذج تخصيص البيانات (5 أعمدة على الشاشات الكبيرة) -->
+            <section class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 no-print">
+                <div class="flex items-center gap-2.5 pb-4 mb-5 border-b border-slate-100">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                        <i class="ph-fill ph-sliders-horizontal text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800">بياناتك وظروفك الحالية</h3>
+                </div>
+
+                <form id="planner-form" class="space-y-5" onsubmit="event.preventDefault(); generateSchedule(true);">
+                    
+                    <!-- 1. النوم والاستيقاظ -->
+                    <div class="bg-indigo-50/40 p-4 rounded-xl border border-indigo-100/80 space-y-3">
+                        <label class="flex items-center gap-2 text-sm font-bold text-indigo-950">
+                            <i class="ph-fill ph-moon-stars text-indigo-600 text-lg"></i>
+                            1. مواعيد النوم والاستيقاظ
+                        </label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <span class="block text-xs font-medium text-slate-600 mb-1">الاستيقاظ المفضل</span>
+                                <input type="time" id="wake-time" value="07:00" required class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+                            </div>
+                            <div>
+                                <span class="block text-xs font-medium text-slate-600 mb-1">النوم المفضل</span>
+                                <input type="time" id="sleep-time" value="23:00" required class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+                            </div>
+                        </div>
+                        <p id="sleep-duration-hint" class="text-xs text-indigo-700 font-medium flex items-center gap-1">
+                            <i class="ph ph-info"></i> مدة النوم المخططة: 8 ساعات (مثالية للاستشفاء والتركيز)
+                        </p>
+                    </div>
+
+                    <!-- 2. المذاكرة والتركيز -->
+                    <div class="bg-blue-50/40 p-4 rounded-xl border border-blue-100/80 space-y-3">
+                        <label class="flex items-center gap-2 text-sm font-bold text-blue-950">
+                            <i class="ph-fill ph-book-open-text text-blue-600 text-lg"></i>
+                            2. المذاكرة وذروة التركيز
+                        </label>
+                        
+                        <div>
+                            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                                <span>ساعات المذاكرة الفعالة يومياً</span>
+                                <span id="study-hours-val" class="font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">5 ساعات</span>
+                            </div>
+                            <input type="range" id="study-hours" min="1" max="10" step="1" value="5" oninput="document.getElementById('study-hours-val').textContent = this.value + (this.value == 1 ? ' ساعة' : (this.value == 2 ? ' ساعتان' : ' ساعات'))" class="w-full accent-blue-600 cursor-pointer h-2 bg-slate-200 rounded-lg">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>1 ساعة (خفيف)</span>
+                                <span>5 ساعات (متوازن)</span>
+                                <span>10 ساعات (مكثف)</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <div>
+                                <span class="block text-xs font-medium text-slate-600 mb-1">طبيعة الدراسة / العمل</span>
+                                <select id="study-type" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none">
+                                    <option value="كلية / جامعة">كلية / دراسة جامعية</option>
+                                    <option value="ثانوية عامة">ثانوية عامة / اختبارات</option>
+                                    <option value="برمجة وتقنية">برمجة وتطوير مهارات</option>
+                                    <option value="تعلم لغات">تعلم لغات جديدة</option>
+                                    <option value="عمل حر ومشاريع">عمل حر / مشاريع خاصة</option>
+                                </select>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-medium text-slate-600 mb-1">فترة تركيزك القصوى</span>
+                                <select id="peak-focus" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none">
+                                    <option value="morning">الصباح الباكر (بعد الاستيقاظ)</option>
+                                    <option value="afternoon">فترة الظهيرة</option>
+                                    <option value="evening">المساء (بعد العصر/المغرب)</option>
+                                    <option value="night">الليل (هدوء آخر اليوم)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. الالتزامات الثابتة -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                                <i class="ph-fill ph-calendar-check text-slate-600 text-lg"></i>
+                                3. التزامات ثابتة (اختياري)
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="has-commitment" onchange="toggleCommitmentFields()" class="sr-only peer">
+                                <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-teal-600 relative"></div>
+                            </label>
+                        </div>
+                        <div id="commitment-fields" class="hidden space-y-3 pt-1">
+                            <input type="text" id="commitment-title" placeholder="عنوان الالتزام (مثلاً: محاضرات الجامعة / عمل)" value="محاضرات / عمل" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <span class="block text-xs text-slate-500 mb-1">من الساعة</span>
+                                    <input type="time" id="commitment-start" value="10:00" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm text-slate-800 outline-none">
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-500 mb-1">إلى الساعة</span>
+                                    <input type="time" id="commitment-end" value="13:00" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm text-slate-800 outline-none">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. التمارين الرياضية -->
+                    <div class="bg-orange-50/40 p-4 rounded-xl border border-orange-100/80 space-y-3">
+                        <label class="flex items-center gap-2 text-sm font-bold text-orange-950">
+                            <i class="ph-fill ph-person-simple-run text-orange-600 text-lg"></i>
+                            4. النشاط البدني والرياضة
+                        </label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <span class="block text-xs font-medium text-slate-600 mb-1">نوع التمرين</span>
+                                <select id="workout-type" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none">
+                                    <option value="مشي سريع في الهواء الطلق">مشي سريع</option>
+                                    <option value="تمارين منزلية (مقاومة وإطالة)">تمارين منزلية</option>
+                                    <option value="تمارين جيم (حديد ولياقة)">الذهاب للجيم</option>
+                                    <option value="كارديو ويوجا لتجديد الطاقة">كارديو ويوجا</option>
+                                </select>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-medium text-slate-600 mb-1">المدة</span>
+                                <select id="workout-duration" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none">
+                                    <option value="30">30 دقيقة</option>
+                                    <option value="45" selected>45 دقيقة</option>
+                                    <option value="60">60 دقيقة</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-medium text-slate-600 mb-1">التوقيت المفضل</span>
+                            <select id="workout-timing" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none">
+                                <option value="auto">تلقائي ذكي (حسب الوجبات وموعد النوم)</option>
+                                <option value="morning">صباحاً (لتنشيط الدورة الدموية)</option>
+                                <option value="afternoon">عصراً (قبل المغرب)</option>
+                                <option value="evening">مساءً (قبل العشاء بوقت كافٍ)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 5. نظام الوجبات -->
+                    <div class="bg-emerald-50/40 p-4 rounded-xl border border-emerald-100/80 space-y-3">
+                        <label class="flex items-center gap-2 text-sm font-bold text-emerald-950">
+                            <i class="ph-fill ph-bowl-food text-emerald-600 text-lg"></i>
+                            5. نظام الوجبات الصحية
+                        </label>
+                        <select id="meal-system" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none">
+                            <option value="3_meals_snack">3 وجبات رئيسية متوازنة + سناك صحي</option>
+                            <option value="3_meals">3 وجبات رئيسية فقط (فطور، غداء، عشاء)</option>
+                            <option value="intermittent">صيام متقطع (وجبتان رئيسيتان + سناك)</option>
+                        </select>
+                        <p class="text-[11px] text-emerald-800 leading-relaxed">
+                            * يراعي المخطط ترك فاصل 45-60 دقيقة بعد الوجبات الثقيلة قبل بدء جلسات المذاكرة العميقة أو الرياضة.
+                        </p>
+                    </div>
+
+                    <!-- زر التوليد -->
+                    <button type="submit" class="w-full py-3.5 px-6 bg-gradient-to-l from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-teal-600/20 transition transform active:scale-[0.99] flex items-center justify-center gap-2 text-base">
+                        <i class="ph-bold ph-magic-wand text-xl"></i>
+                        <span>إنشاء خطتي اليومية المتوازنة</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- العمود الأيسر: الجدول الزمني والأدوات الذكية (7 أعمدة على الشاشات الكبيرة) -->
+            <section class="lg:col-span-7 space-y-6 print-full">
+                
+                <!-- بطاقة ملخص اليوم والتصنيفات اللونية -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                                <i class="ph-fill ph-calendar-blank text-teal-600 text-xl"></i>
+                                جدولك اليومي المقترح
+                            </h3>
+                            <p id="schedule-summary-text" class="text-xs text-slate-500 mt-0.5">مُقسّم بذكاء بتقنية 50 دقيقة تركيز + 10 دقائق راحة ذهنية</p>
+                        </div>
+                        <div class="flex items-center gap-2 no-print">
+                            <button onclick="addCustomTaskModal()" class="px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition flex items-center gap-1">
+                                <i class="ph-bold ph-plus"></i> إضافة مهمة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- دليل الألوان -->
+                    <div class="flex flex-wrap gap-2 text-xs font-medium pb-4 mb-4 border-b border-slate-100">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-100">
+                            <span class="w-2 h-2 rounded-full bg-indigo-500"></span> النوم والاستيقاظ
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-100">
+                            <span class="w-2 h-2 rounded-full bg-blue-500"></span> مذاكرة عميقة + بريك
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> وجبات صحية
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-50 text-orange-700 border border-orange-100">
+                            <span class="w-2 h-2 rounded-full bg-orange-500"></span> رياضة وحركة
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-100">
+                            <span class="w-2 h-2 rounded-full bg-purple-500"></span> التزامات / راحة
+                        </span>
+                    </div>
+
+                    <!-- حاوية الجدول الزمني التفاعلي -->
+                    <div id="timeline-container" class="space-y-3 relative">
+                        <!-- يتم تعبئتها ديناميكياً عبر JS -->
+                    </div>
+                </div>
+
+                <!-- قسم التغذية والترطيب والكافيين -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- عداد أكواب الماء التفاعلي -->
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                                    <i class="ph-fill ph-drop text-sky-500 text-xl"></i>
+                                    متتبع شرب الماء اليومي
+                                </h4>
+                                <span id="water-count-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200">0 / 8 أكواب</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">الترطيب المستمر يرفع التركيز بنسبة تصل إلى 20% ويمنع الصداع أثناء المذاكرة.</p>
+                            
+                            <!-- شبكة الأكواب -->
+                            <div id="water-cups-grid" class="grid grid-cols-4 gap-2.5 mb-4 no-print">
+                                <!-- يتم توليد 8 أكواب تفاعلية -->
+                            </div>
+                        </div>
+                        <div class="bg-sky-50/70 rounded-xl p-3 border border-sky-100 text-xs text-sky-900 flex items-start gap-2">
+                            <i class="ph-fill ph-lightbulb text-sky-600 text-base shrink-0 mt-0.5"></i>
+                            <span>اشربي كوباً فور الاستيقاظ، وكوباً قبل كل جلسة مذاكرة رئيسية.</span>
+                        </div>
+                    </div>
+
+                    <!-- تنبيه الكافيين وروتين ما قبل النوم -->
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-slate-800 flex items-center gap-2 mb-3">
+                                <i class="ph-fill ph-coffee text-amber-700 text-xl"></i>
+                                قاعدة الكافيين والنوم العميق
+                            </h4>
+                            <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3.5 mb-3">
+                                <div class="text-xs text-amber-800 font-medium">آخر موعد مسموح للكافيين (قهوة/شاي):</div>
+                                <div id="caffeine-cutoff-time" class="text-xl font-extrabold text-amber-950 mt-0.5">03:00 م</div>
+                                <div class="text-[11px] text-amber-700 mt-1">قبل موعد نومك بـ 8 ساعات لضمان دخولك في النوم العميق.</div>
+                            </div>
+                        </div>
+                        <div class="bg-indigo-50/70 rounded-xl p-3 border border-indigo-100">
+                            <div class="text-xs font-bold text-indigo-950 flex items-center gap-1.5 mb-1">
+                                <i class="ph-fill ph-moon text-indigo-600"></i>
+                                روتين التهدئة (Wind-down): <span id="winddown-time-range" class="underline">10:15 م - 11:00 م</span>
+                            </div>
+                            <p class="text-[11px] text-indigo-800 leading-relaxed">
+                                إغلاق الشاشات الساطعة، إضاءة دافئة خافتة، تحضير ملابس وأدوات الغد، وقراءة خفيفة أو تنفس عميق.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نصائح المرونة والطوارئ -->
+                <div class="bg-gradient-to-l from-slate-800 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-md">
+                    <h4 class="font-bold text-base sm:text-lg flex items-center gap-2 mb-3 text-teal-300">
+                        <i class="ph-fill ph-shield-check text-xl"></i>
+                        دليل المرونة الذكي (ماذا لو حدث تأخير أو ظرف طارئ؟)
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs leading-relaxed">
+                        <div class="bg-white/10 backdrop-blur-sm p-3.5 rounded-xl border border-white/10">
+                            <div class="font-bold text-teal-200 mb-1">1. قاعدة الـ 50%</div>
+                            <p class="text-slate-200">إذا فاتك موعد جلسة مذاكرة بسبب ظرف طارئ، لا تلغِ اليوم بأكمله! نفّذ نصف المدة فقط (25 دقيقة) للحفاظ على استمرارية العادة.</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm p-3.5 rounded-xl border border-white/10">
+                            <div class="font-bold text-amber-200 mb-1">2. التبديل المرن</div>
+                            <p class="text-slate-200">يمكنك تبديل كتلة الرياضة مع كتلة المذاكرة المسائية، بشرط الحفاظ على موعد النوم ثابتاً قدر الإمكان (±30 دقيقة).</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm p-3.5 rounded-xl border border-white/10">
+                            <div class="font-bold text-emerald-200 mb-1">3. البريك الحقيقي</div>
+                            <p class="text-slate-200">تصفح السوشيال ميديا في البريك يرهق الدماغ أكثر. استبدله بالتمدد، النظر من النافذة، أو شرب الماء.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- نافذة منبثقة لإضافة مهمة مخصصة (Modal) -->
+    <div id="custom-task-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                <h3 class="font-bold text-lg text-slate-800">إضافة نشاط مخصص للجدول</h3>
+                <button onclick="closeCustomTaskModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="ph-bold ph-x text-xl"></i>
+                </button>
+            </div>
+            <form onsubmit="event.preventDefault(); saveCustomTask();" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">اسم النشاط / المهمة</label>
+                    <input type="text" id="custom-task-title" required placeholder="مثلاً: قراءة كتاب / مراجعة سريعة / اتصال عائلي" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-teal-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">وقت البداية</label>
+                        <input type="time" id="custom-task-start" required value="17:00" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">وقت النهاية</label>
+                        <input type="time" id="custom-task-end" required value="17:45" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">التصنيف</label>
+                    <select id="custom-task-category" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-teal-500">
+                        <option value="study">مذاكرة وتطوير</option>
+                        <option value="meal">وجبة صحية / سناك</option>
+                        <option value="workout">رياضة وحركة</option>
+                        <option value="commitment">التزام / راحة شخصية</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeCustomTaskModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 text-sm font-bold bg-teal-600 hover:bg-teal-700 text-white rounded-xl">إضافة للجدول</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-white border-t border-slate-200/80 py-4 mt-10 no-print">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+            تم التصميم بعناية لمساعدتك على بناء عادات يومية مستدامة ومتوازنة • يتم حفظ بياناتك تلقائياً في متصفحك.
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. إدارة الحالة والتخزين المحلي (State & Storage)
+        // ==========================================
+        const STORAGE_KEY = 'tawazun_daily_planner_v1';
+
+        let appState = {
+            settings: {
+                wakeTime: '07:00',
+                sleepTime: '23:00',
+                studyHours: 5,
+                studyType: 'كلية / جامعة',
+                peakFocus: 'morning',
+                hasCommitment: false,
+                commitmentTitle: 'محاضرات / عمل',
+                commitmentStart: '10:00',
+                commitmentEnd: '13:00',
+                workoutType: 'مشي سريع في الهواء الطلق',
+                workoutDuration: 45,
+                workoutTiming: 'auto',
+                mealSystem: '3_meals_snack'
+            },
+            schedule: [],
+            waterCups: 0
+        };
+
+        // اقتراحات ذكية للبريك بعيداً عن الشاشات
+        const smartBreakIdeas = [
+            "ابتعد عن الشاشة، اشرب كوب ماء، وقم بتمارين إطالة للرقبة والكتفين.",
+            "افتح النافذة واستنشق هواءً نقياً مع النظر لنقطة بعيدة لإراحة عضلات العين.",
+            "تمشّ في الغرفة أو المنزل لمدة 5 دقائق لتنشيط الدورة الدموية.",
+            "رتّب مكتبك سريعاً وخذ 5 أنفاس عميقة (شهيق 4 ثوانٍ، زفير 6 ثوانٍ).",
+            "تناول حفنة صغيرة من المكسرات النيئة أو ثمرة فاكهة لتجديد طاقة الدماغ."
+        ];
+
+        // ==========================================
+        // 2. دوال مساعدة للتعامل مع الوقت (Time Helpers)
+        // ==========================================
+        function timeToMinutes(timeStr) {
+            const [h, m] = timeStr.split(':').map(Number);
+            return h * 60 + m;
+        }
+
+        function minutesToTime24(mins) {
+            let normalized = ((mins % 1440) + 1440) % 1440;
+            const h = Math.floor(normalized / 60);
+            const m = Math.floor(normalized % 60);
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        }
+
+        function formatTimeArabic(mins) {
+            let normalized = ((mins % 1440) + 1440) % 1440;
+            let h = Math.floor(normalized / 60);
+            const m = Math.floor(normalized % 60);
+            const period = h >= 12 ? 'م' : 'ص';
+            h = h % 12;
+            if (h === 0) h = 12;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} ${period}`;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'success' 
+                ? 'bg-slate-800 text-white border-teal-500' 
+                : 'bg-amber-900 text-white border-amber-500';
+            
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border-r-4 text-sm font-medium fade-in ${colors}`;
+            toast.innerHTML = `
+                <i class="ph-fill ${type === 'success' ? 'ph-check-circle text-teal-400' : 'ph-warning-circle text-amber-400'} text-lg"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ==========================================
+        // 3. تحديث واجهة المدخلات وحساب مدة النوم
+        // ==========================================
+        function updateSleepDurationHint() {
+            const wake = timeToMinutes(document.getElementById('wake-time').value);
+            const sleep = timeToMinutes(document.getElementById('sleep-time').value);
+            let sleepMins = wake - sleep;
+            if (sleepMins <= 0) sleepMins += 1440;
+            
+            const hours = (sleepMins / 60).toFixed(1).replace('.0', '');
+            const hintEl = document.getElementById('sleep-duration-hint');
+            
+            if (sleepMins < 360) {
+                hintEl.className = 'text-xs text-rose-600 font-bold flex items-center gap-1';
+                hintEl.innerHTML = `<i class="ph-fill ph-warning"></i> مدة النوم (${hours} ساعات) قليلة جداً! يُنصح بـ 7-8 ساعات.`;
+            } else if (sleepMins >= 420 && sleepMins <= 540) {
+                hintEl.className = 'text-xs text-emerald-700 font-bold flex items-center gap-1';
+                hintEl.innerHTML = `<i class="ph-fill ph-check-circle"></i> مدة النوم المخططة: ${hours} ساعات (مثالية للاستشفاء والتركيز)`;
+            } else {
+                hintEl.className = 'text-xs text-indigo-700 font-medium flex items-center gap-1';
+                hintEl.innerHTML = `<i class="ph ph-info"></i> مدة النوم المخططة: ${hours} ساعات`;
+            }
+        }
+
+        document.getElementById('wake-time').addEventListener('change', updateSleepDurationHint);
+        document.getElementById('sleep-time').addEventListener('change', updateSleepDurationHint);
+
+        function toggleCommitmentFields() {
+            const isChecked = document.getElementById('has-commitment').checked;
+            const fields = document.getElementById('commitment-fields');
+            if (isChecked) {
+                fields.classList.remove('hidden');
+            } else {
+                fields.classList.add('hidden');
+            }
+        }
+
+        // ==========================================
+        // 4. خوارزمية توليد الجدول اليومي الذكي
+        // ==========================================
+        function readFormSettings() {
+            appState.settings = {
+                wakeTime: document.getElementById('wake-time').value,
+                sleepTime: document.getElementById('sleep-time').value,
+                studyHours: parseInt(document.getElementById('study-hours').value, 10),
+                studyType: document.getElementById('study-type').value,
+                peakFocus: document.getElementById('peak-focus').value,
+                hasCommitment: document.getElementById('has-commitment').checked,
+                commitmentTitle: document.getElementById('commitment-title').value || 'التزام ثابت',
+                commitmentStart: document.getElementById('commitment-start').value,
+                commitmentEnd: document.getElementById('commitment-end').value,
+                workoutType: document.getElementById('workout-type').value,
+                workoutDuration: parseInt(document.getElementById('workout-duration').value, 10),
+                workoutTiming: document.getElementById('workout-timing').value,
+                mealSystem: document.getElementById('meal-system').value
+            };
+        }
+
+        function generateSchedule(notify = false) {
+            readFormSettings();
+            const s = appState.settings;
+
+            const wakeMins = timeToMinutes(s.wakeTime);
+            let sleepMins = timeToMinutes(s.sleepTime);
+            if (sleepMins <= wakeMins) sleepMins += 1440; // النوم بعد منتصف الليل
+
+            const totalAwakeMins = sleepMins - wakeMins;
+            let blocks = [];
+
+            // دالة لإضافة كتلة زمنية
+            const addBlock = (start, end, category, title, subtitle, badge = '') => {
+                blocks.push({
+                    id: 'task_' + Math.random().toString(36).substr(2, 9),
+                    start,
+                    end,
+                    category, // sleep, study, meal, workout, commitment
+                    title,
+                    subtitle,
+                    badge,
+                    completed: false
+                });
+            };
+
+            // 1. روتين الاستيقاظ الصباحي (أول 30 دقيقة)
+            addBlock(
+                wakeMins,
+                wakeMins + 30,
+                'sleep',
+                'الاستيقاظ وتنشيط الجسم',
+                'شرب كوبين من الماء، التعرض لضوء الشمس، وترتيب السرير بعيداً عن الهاتف.',
+                'بداية اليوم'
+            );
+
+            // 2. روتين ما قبل النوم (آخر 45 دقيقة قبل النوم)
+            const windDownStart = sleepMins - 45;
+            addBlock(
+                windDownStart,
+                sleepMins,
+                'sleep',
+                'روتين ما قبل النوم (Wind-down) والاستعداد للنوم',
+                'إيقاف الشاشات، إضاءة خافتة، تحضير مهام الغد، والنوم في الموعد المحدد.',
+                'نوم عميق'
+            );
+
+            // 3. الالتزامات الثابتة (إن وجدت)
+            let commitStart = null, commitEnd = null;
+            if (s.hasCommitment) {
+                commitStart = timeToMinutes(s.commitmentStart);
+                if (commitStart < wakeMins) commitStart += 1440;
+                commitEnd = timeToMinutes(s.commitmentEnd);
+                if (commitEnd <= commitStart) commitEnd += 1440;
+
+                addBlock(
+                    commitStart,
+                    commitEnd,
+                    'commitment',
+                    s.commitmentTitle,
+                    'التزام ثابت في جدولك اليومي — حافظ على تركيزك وترطيبك خلاله.',
+                    'التزام ثابت'
+                );
+            }
+
+            // دالة للتحقق من تعارض فترة زمنية مع الكتل الموجودة
+            const isSlotFree = (start, end, buffer = 0) => {
+                if (start < wakeMins + 30 || end > windDownStart) return false;
+                return !blocks.some(b => (start - buffer < b.end) && (end + buffer > b.start));
+            };
+
+            // دالة لإيجاد أقرب فترة متاحة حول وقت مستهدف
+            const findNearestFreeSlot = (preferredStart, duration, buffer = 0) => {
+                // البحث للأمام والخلف بخطوات 15 دقيقة
+                for (let offset = 0; offset <= totalAwakeMins; offset += 15) {
+                    if (isSlotFree(preferredStart + offset, preferredStart + offset + duration, buffer)) {
+                        return preferredStart + offset;
+                    }
+                    if (offset > 0 && isSlotFree(preferredStart - offset, preferredStart - offset + duration, buffer)) {
+                        return preferredStart - offset;
+                    }
+                }
+                return null;
+            };
+
+            // 4. توزيع الوجبات الصحية (مع مراعاة الفواصل الزمنية)
+            if (s.mealSystem === 'intermittent') {
+                // صيام متقطع: الوجبة الأولى بعد الاستيقاظ بـ 4 ساعات
+                const m1 = findNearestFreeSlot(wakeMins + 240, 35);
+                if (m1) addBlock(m1, m1 + 35, 'meal', 'الوجبة الأولى (كسر الصيام الصحي)', 'بروتين عالي + دهون صحية + ألياف لثبات الطاقة بدون خمول.', 'تغذية');
+                
+                const snack = findNearestFreeSlot(wakeMins + 450, 20);
+                if (snack) addBlock(snack, snack + 20, 'meal', 'سناك صحي خفيف', 'مكسرات نيئة أو زبادي يوناني مع فاكهة + كوب ماء.', 'سناك');
+
+                const m2 = findNearestFreeSlot(sleepMins - 180, 35);
+                if (m2) addBlock(m2, m2 + 35, 'meal', 'الوجبة الرئيسية الثانية (العشاء المبكر)', 'وجبة متوازنة وخفيفة على المعدة قبل النوم بـ 3 ساعات.', 'تغذية');
+            } else {
+                // الفطور
+                const bFast = findNearestFreeSlot(wakeMins + 35, 30);
+                if (bFast) addBlock(bFast, bFast + 30, 'meal', 'وجبة الإفطار الصحية', 'بيض أو شوفان أو جبن قريش مع خضروات + كوب ماء (تجنب السكريات العالية).', 'فطور');
+
+                // الغداء (منتصف اليوم تقريباً)
+                const lunchTarget = wakeMins + Math.round(totalAwakeMins * 0.45);
+                const lunch = findNearestFreeSlot(lunchTarget, 40);
+                if (lunch) addBlock(lunch, lunch + 40, 'meal', 'وجبة الغداء المتوازنة', 'مصدر بروتين + كربوهيدرات معقدة + سلطة خضراء. (راحة 45 دقيقة للهضم بعده).', 'غداء');
+
+                // سناك صحي (إذا اختاره المستخدم)
+                if (s.mealSystem === '3_meals_snack') {
+                    const snackTarget = wakeMins + Math.round(totalAwakeMins * 0.68);
+                    const snack = findNearestFreeSlot(snackTarget, 20);
+                    if (snack) addBlock(snack, snack + 20, 'meal', 'سناك صحي لتجديد الطاقة', 'ثمرة فاكهة أو حفنة مكسرات أو قطعة شوكولاتة داكنة.', 'سناك');
+                }
+
+                // العشاء (قبل النوم بساعتين ونصف على الأقل)
+                const dinnerTarget = sleepMins - 160;
+                const dinner = findNearestFreeSlot(dinnerTarget, 30);
+                if (dinner) addBlock(dinner, dinner + 30, 'meal', 'وجبة العشاء الخفيفة', 'وجبة خفيفة سهلة الهضم لضمان نوم هادئ ومريح.', 'عشاء');
+            }
+
+            // 5. تحديد أفضل توقيت للتمارين الرياضية
+            let workoutTarget;
+            if (s.workoutTiming === 'morning') {
+                workoutTarget = wakeMins + 90;
+            } else if (s.workoutTiming === 'afternoon') {
+                workoutTarget = wakeMins + Math.round(totalAwakeMins * 0.58);
+            } else if (s.workoutTiming === 'evening') {
+                workoutTarget = sleepMins - 220;
+            } else {
+                // تلقائي ذكي: عكس ذروة التركيز أو فترة العصر لتجديد النشاط
+                workoutTarget = (s.peakFocus === 'morning') 
+                    ? wakeMins + Math.round(totalAwakeMins * 0.62) 
+                    : wakeMins + 120;
+            }
+
+            const workoutStart = findNearestFreeSlot(workoutTarget, s.workoutDuration, 15);
+            if (workoutStart) {
+                addBlock(
+                    workoutStart,
+                    workoutStart + s.workoutDuration,
+                    'workout',
+                    `تمرين رياضي: ${s.workoutType}`,
+                    `مدة التمرين ${s.workoutDuration} دقيقة — ابدأ بإحماء 5 دقائق واشرب الماء بانتظام.`,
+                    `${s.workoutDuration} دقيقة`
+                );
+            }
+
+            // 6. توزيع جلسات المذاكرة العميقة (تقنية 50 دقيقة مذاكرة + 10 دقائق بريك)
+            // تحديد نقاط البداية المفضلة بناءً على فترة التركيز القصوى
+            let peakAnchor;
+            switch (s.peakFocus) {
+                case 'morning': peakAnchor = wakeMins + 75; break;
+                case 'afternoon': peakAnchor = wakeMins + Math.round(totalAwakeMins * 0.35); break;
+                case 'evening': peakAnchor = wakeMins + Math.round(totalAwakeMins * 0.65); break;
+                case 'night': peakAnchor = sleepMins - (s.studyHours * 60) - 70; break;
+                default: peakAnchor = wakeMins + 90;
+            }
+
+            let sessionsScheduled = 0;
+            const totalSessions = s.studyHours; // كل ساعة = 50 دقيقة مذاكرة + 10 دقائق بريك
+
+            for (let i = 0; i < totalSessions; i++) {
+                // نحاول وضع الجلسات حول وقت الذروة أولاً
+                const sessionSlot = findNearestFreeSlot(peakAnchor + (i * 60), 60, 0);
+                if (sessionSlot) {
+                    const breakIdea = smartBreakIdeas[i % smartBreakIdeas.length];
+                    const isDeepPeak = i < Math.ceil(totalSessions / 2);
+                    addBlock(
+                        sessionSlot,
+                        sessionSlot + 60,
+                        'study',
+                        `جلسة مذاكرة #${i + 1}: ${s.studyType}`,
+                        `50 دقيقة تركيز عميق (${formatTimeArabic(sessionSlot)} - ${formatTimeArabic(sessionSlot + 50)}) + 10 دقائق بريك ذكي: ${breakIdea}`,
+                        isDeepPeak ? 'ذروة التركيز' : '50د + 10د بريك'
+                    );
+                    sessionsScheduled++;
+                }
+            }
+
+            // 7. ترتيب الكتل زمنياً وملء الفجوات الطويلة بفترات راحة حرة
+            blocks.sort((a, b) => a.start - b.start);
+
+            let finalBlocks = [];
+            for (let i = 0; i < blocks.length; i++) {
+                finalBlocks.push(blocks[i]);
+                if (i < blocks.length - 1) {
+                    const gap = blocks[i + 1].start - blocks[i].end;
+                    // إذا كانت هناك فجوة أكثر من 60 دقيقة، نضيف فترة راحة حرة أو مراجعة خفيفة
+                    if (gap >= 60) {
+                        finalBlocks.push({
+                            id: 'free_' + Math.random().toString(36).substr(2, 9),
+                            start: blocks[i].end,
+                            end: blocks[i + 1].start,
+                            category: 'commitment',
+                            title: 'وقت حر / استراحة ذهنية واجتماعية',
+                            subtitle: 'مساحة مرنة للراحة، قضاء المشاوير، أو تعويض أي تأخير طارئ.',
+                            badge: 'وقت مرن',
+                            completed: false
+                        });
+                    }
+                }
+            }
+
+            appState.schedule = finalBlocks;
+            saveToStorage();
+            renderSchedule();
+            updateSmartCards();
+
+            if (notify) {
+                if (sessionsScheduled < totalSessions) {
+                    showToast(`تم إنشاء الجدول! تم جدولة ${sessionsScheduled} من أصل ${totalSessions} ساعات لتجنب ضغط اليوم.`, 'warning');
+                } else {
+                    showToast('تم إنشاء خطتك اليومية المتوازنة بنجاح!', 'success');
+                }
+            }
+        }
+
+        // ==========================================
+        // 5. عرض الجدول والتفاعل معه (Rendering & Interactions)
+        // ==========================================
+        function getCategoryStyles(category) {
+            const map = {
+                sleep: {
+                    bg: 'bg-indigo-50/70',
+                    border: 'border-indigo-200',
+                    accent: 'bg-indigo-500',
+                    badgeBg: 'bg-indigo-100 text-indigo-800',
+                    icon: 'ph-moon-stars text-indigo-600'
+                },
+                study: {
+                    bg: 'bg-blue-50/70',
+                    border: 'border-blue-200',
+                    accent: 'bg-blue-600',
+                    badgeBg: 'bg-blue-100 text-blue-800',
+                    icon: 'ph-book-open-text text-blue-600'
+                },
+                meal: {
+                    bg: 'bg-emerald-50/70',
+                    border: 'border-emerald-200',
+                    accent: 'bg-emerald-500',
+                    badgeBg: 'bg-emerald-100 text-emerald-800',
+                    icon: 'ph-bowl-food text-emerald-600'
+                },
+                workout: {
+                    bg: 'bg-orange-50/70',
+                    border: 'border-orange-200',
+                    accent: 'bg-orange-500',
+                    badgeBg: 'bg-orange-100 text-orange-800',
+                    icon: 'ph-person-simple-run text-orange-600'
+                },
+                commitment: {
+                    bg: 'bg-purple-50/50',
+                    border: 'border-purple-200/80',
+                    accent: 'bg-purple-500',
+                    badgeBg: 'bg-purple-100 text-purple-800',
+                    icon: 'ph-coffee text-purple-600'
+                }
+            };
+            return map[category] || map.commitment;
+        }
+
+        function renderSchedule() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = '';
+
+            if (appState.schedule.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">لا توجد مهام مجدولة حالياً. اضغط على "إنشاء خطتي" للبدء.</div>`;
+                return;
+            }
+
+            appState.schedule.forEach((item) => {
+                const style = getCategoryStyles(item.category);
+                const startStr = formatTimeArabic(item.start);
+                const endStr = formatTimeArabic(item.end);
+                const durationMins = item.end - item.start;
+
+                const card = document.createElement('div');
+                card.className = `timeline-card relative rounded-xl p-4 border transition-all duration-200 ${style.bg} ${style.border} ${item.completed ? 'opacity-60 bg-slate-50 border-slate-200' : 'hover:shadow-sm'}`;
+                
+                card.innerHTML = `
+                    <div class="flex items-start gap-3.5">
+                        <!-- زر التحديد (Checkbox) -->
+                        <button onclick="toggleTaskComplete('${item.id}')" title="تحديد كمكتمل" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition cursor-pointer no-print ${item.completed ? 'bg-teal-600 border-teal-600 text-white' : 'bg-white border-slate-300 hover:border-teal-500'}">
+                            ${item.completed ? '<i class="ph-bold ph-check text-sm"></i>' : ''}
+                        </button>
+
+                        <!-- تفاصيل الوقت والمهمة -->
+                        <div class="flex-grow min-w-0">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="inline-flex items-center gap-1 text-xs font-extrabold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200/80 shadow-2xs" dir="ltr">
+                                        ${startStr} - ${endStr}
+                                    </span>
+                                    <span class="text-[11px] font-medium text-slate-500">(${durationMins} دقيقة)</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    ${item.badge ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${style.badgeBg}">${item.badge}</span>` : ''}
+                                    <button onclick="deleteTask('${item.id}')" title="حذف البند" class="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition no-print">
+                                        <i class="ph ph-trash text-base"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <h4 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2 ${item.completed ? 'line-through text-slate-500' : ''}">
+                                <i class="ph-fill ${style.icon} text-lg shrink-0"></i>
+                                <span>${item.title}</span>
+                            </h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${item.subtitle}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            updateProgress();
+        }
+
+        function toggleTaskComplete(id) {
+            const task = appState.schedule.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                saveToStorage();
+                renderSchedule();
+                if (task.completed) {
+                    showToast('رائع! خطوة ممتازة نحو يوم متوازن.', 'success');
+                }
+            }
+        }
+
+        function deleteTask(id) {
+            appState.schedule = appState.schedule.filter(t => t.id !== id);
+            saveToStorage();
+            renderSchedule();
+            showToast('تم حذف البند من الجدول.', 'success');
+        }
+
+        function updateProgress() {
+            const total = appState.schedule.length;
+            const completed = appState.schedule.filter(t => t.completed).length;
+            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+            document.getElementById('progress-text').textContent = `${percent}%`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            const sub = document.getElementById('progress-subtitle');
+            if (percent === 0) sub.textContent = 'ابدأ بتحديد المهام المنجزة في الجدول';
+            else if (percent < 50) sub.textContent = `أنجزت ${completed} من ${total} مهام — استمر!`;
+            else if (percent < 100) sub.textContent = `أداء رائع! اقتربت من إنهاء يومك بنجاح`;
+            else sub.textContent = `مبارك! أتممت خطتك اليومية المتوازنة بالكامل 🎉`;
+        }
+
+        // ==========================================
+        // 6. البطاقات الذكية (الماء، الكافيين، الروتين)
+        // ==========================================
+        function updateSmartCards() {
+            const sleepMins = timeToMinutes(appState.settings.sleepTime);
+            // الكافيين قبل النوم بـ 8 ساعات
+            const caffeineCutoffMins = sleepMins - (8 * 60);
+            document.getElementById('caffeine-cutoff-time').textContent = formatTimeArabic(caffeineCutoffMins);
+
+            // روتين ما قبل النوم (45 دقيقة)
+            const windDownStart = sleepMins - 45;
+            document.getElementById('winddown-time-range').textContent = `${formatTimeArabic(windDownStart)} - ${formatTimeArabic(sleepMins)}`;
+
+            renderWaterCups();
+        }
+
+        function renderWaterCups() {
+            const grid = document.getElementById('water-cups-grid');
+            grid.innerHTML = '';
+            const totalCups = 8;
+
+            for (let i = 1; i <= totalCups; i++) {
+                const isFilled = i <= appState.waterCups;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => {
+                    appState.waterCups = (appState.waterCups === i) ? i - 1 : i;
+                    saveToStorage();
+                    renderWaterCups();
+                };
+                btn.className = `py-2.5 px-2 rounded-xl border flex flex-col items-center justify-center gap-1 transition cursor-pointer ${
+                    isFilled 
+                    ? 'bg-sky-500 border-sky-600 text-white shadow-sm' 
+                    : 'bg-slate-50 border-slate-200 text-slate-400 hover:border-sky-300 hover:text-sky-500'
+                }`;
+                btn.innerHTML = `
+                    <i class="ph-fill ph-drop text-lg"></i>
+                    <span class="text-[10px] font-bold">كوب ${i}</span>
+                `;
+                grid.appendChild(btn);
+            }
+
+            document.getElementById('water-count-badge').textContent = `${appState.waterCups} / ${totalCups} أكواب`;
+        }
+
+        // ==========================================
+        // 7. إضافة مهمة مخصصة (Modal)
+        // ==========================================
+        function addCustomTaskModal() {
+            document.getElementById('custom-task-modal').classList.remove('hidden');
+            document.getElementById('custom-task-modal').classList.add('flex');
+        }
+
+        function closeCustomTaskModal() {
+            document.getElementById('custom-task-modal').classList.add('hidden');
+            document.getElementById('custom-task-modal').classList.remove('flex');
+        }
+
+        function saveCustomTask() {
+            const title = document.getElementById('custom-task-title').value.trim();
+            const startStr = document.getElementById('custom-task-start').value;
+            const endStr = document.getElementById('custom-task-end').value;
+            const category = document.getElementById('custom-task-category').value;
+
+            if (!title) return;
+
+            const wakeMins = timeToMinutes(appState.settings.wakeTime);
+            let start = timeToMinutes(startStr);
+            let end = timeToMinutes(endStr);
+            if (start < wakeMins) start += 1440;
+            if (end <= start) end += 1440;
+
+            appState.schedule.push({
+                id: 'custom_' + Date.now(),
+                start,
+                end,
+                category,
+                title,
+                subtitle: 'نشاط مخصص تمت إضافته يدوياً إلى جدولك.',
+                badge: 'مخصص',
+                completed: false
+            });
+
+            appState.schedule.sort((a, b) => a.start - b.start);
+            saveToStorage();
+            renderSchedule();
+            closeCustomTaskModal();
+            document.getElementById('custom-task-title').value = '';
+            showToast('تمت إضافة النشاط المخصص للجدول!', 'success');
+        }
+
+        // ==========================================
+        // 8. الحفظ والاسترجاع من المتصفح (LocalStorage)
+        // ==========================================
+        function saveToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error('Storage error:', e);
+            }
+        }
+
+        function loadFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                    applySettingsToForm();
+                    return true;
+                }
+            } catch (e) {
+                console.error('Load error:', e);
+            }
+            return false;
+        }
+
+        function applySettingsToForm() {
+            const s = appState.settings;
+            document.getElementById('wake-time').value = s.wakeTime;
+            document.getElementById('sleep-time').value = s.sleepTime;
+            document.getElementById('study-hours').value = s.studyHours;
+            document.getElementById('study-hours-val').textContent = s.studyHours + (s.studyHours == 1 ? ' ساعة' : (s.studyHours == 2 ? ' ساعتان' : ' ساعات'));
+            document.getElementById('study-type').value = s.studyType;
+            document.getElementById('peak-focus').value = s.peakFocus;
+            document.getElementById('has-commitment').checked = s.hasCommitment;
+            toggleCommitmentFields();
+            document.getElementById('commitment-title').value = s.commitmentTitle;
+            document.getElementById('commitment-start').value = s.commitmentStart;
+            document.getElementById('commitment-end').value = s.commitmentEnd;
+            document.getElementById('workout-type').value = s.workoutType;
+            document.getElementById('workout-duration').value = s.workoutDuration;
+            document.getElementById('workout-timing').value = s.workoutTiming;
+            document.getElementById('meal-system').value = s.mealSystem;
+            updateSleepDurationHint();
+        }
+
+        function resetToDefaults() {
+            localStorage.removeItem(STORAGE_KEY);
+            appState.waterCups = 0;
+            appState.settings = {
+                wakeTime: '07:00',
+                sleepTime: '23:00',
+                studyHours: 5,
+                studyType: 'كلية / جامعة',
+                peakFocus: 'morning',
+                hasCommitment: false,
+                commitmentTitle: 'محاضرات / عمل',
+                commitmentStart: '10:00',
+                commitmentEnd: '13:00',
+                workoutType: 'مشي سريع في الهواء الطلق',
+                workoutDuration: 45,
+                workoutTiming: 'auto',
+                mealSystem: '3_meals_snack'
+            };
+            applySettingsToForm();
+            generateSchedule(false);
+            showToast('تمت إعادة ضبط الجدول للإعدادات الافتراضية.', 'success');
+        }
+
+        // التشغيل عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            const hasSavedData = loadFromStorage();
+            if (hasSavedData && appState.schedule.length > 0) {
+                renderSchedule();
+                updateSmartCards();
+            } else {
+                generateSchedule(false);
+            }
+        });
+    </script>
+</body>
+</html>
